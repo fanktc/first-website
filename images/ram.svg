@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="240" height="240" viewBox="0 0 240 240" role="img" aria-label="Ilustração memória RAM">
+  <defs>
+    <linearGradient id="bg-ram" x1="0" x2="1">
+      <stop offset="0%" stop-color="#f3e8ff" />
+      <stop offset="100%" stop-color="#d6bbff" />
+    </linearGradient>
+    <linearGradient id="mod-g" x1="0" x2="1">
+      <stop offset="0%" stop-color="#86efac" />
+      <stop offset="100%" stop-color="#16a34a" />
+    </linearGradient>
+    <filter id="sh-ram" x="-40%" y="-40%" width="180%" height="180%">
+      <feDropShadow dx="0" dy="8" stdDeviation="10" flood-color="#000" flood-opacity="0.22" />
+    </filter>
+  </defs>
+
+  <rect width="240" height="240" fill="url(#bg-ram)" rx="8" />
+  <ellipse cx="120" cy="190" rx="56" ry="14" fill="#000" opacity="0.10" />
+
+  <g transform="translate(120,100) rotate(-18)">
+    <rect x="-98" y="-22" width="196" height="44" rx="12" fill="#0b1226" stroke="#092033" stroke-width="3" filter="url(#sh-ram)" />
+    <!-- módulos -->
+    <rect x="-78" y="-14" width="36" height="28" rx="4" fill="url(#mod-g)" />
+    <rect x="-36" y="-14" width="36" height="28" rx="4" fill="#60a5fa" />
+    <rect x="6" y="-14" width="36" height="28" rx="4" fill="#fbbf24" />
+    <rect x="48" y="-14" width="36" height="28" rx="4" fill="#fb7185" />
+
+    <!-- contatos metálicos -->
+    <rect x="76" y="6" width="36" height="6" rx="2" fill="#cbd5e1" opacity="0.9" />
+  </g>
+
+  <text x="120" y="126" font-family="Segoe UI, Arial" font-size="12" fill="#2b2b2b" text-anchor="middle">MEMÓRIA RAM</text>
+</svg>

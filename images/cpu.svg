@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="240" height="240" viewBox="0 0 240 240" role="img" aria-label="Ilustração de processador">
+  <defs>
+    <linearGradient id="bg-cpu" x1="0" x2="1">
+      <stop offset="0%" stop-color="#ffd86b" />
+      <stop offset="100%" stop-color="#f3b434" />
+    </linearGradient>
+    <linearGradient id="chip-grad" x1="0" x2="1">
+      <stop offset="0%" stop-color="#e6eef9" />
+      <stop offset="100%" stop-color="#c8d7ea" />
+    </linearGradient>
+    <filter id="soft-shadow" x="-50%" y="-50%" width="200%" height="200%">
+      <feDropShadow dx="0" dy="8" stdDeviation="10" flood-color="#000" flood-opacity="0.25" />
+    </filter>
+  </defs>
+
+  <!-- fundo colorido similar ao anexo -->
+  <rect width="240" height="240" fill="url(#bg-cpu)" rx="8" />
+
+  <!-- sombra elíptica -->
+  <ellipse cx="120" cy="180" rx="56" ry="14" fill="#000" opacity="0.12" />
+
+  <!-- chip rotacionado, com borda e brilho -->
+  <g transform="translate(120,90) rotate(-22)">
+    <rect x="-60" y="-60" width="120" height="120" rx="12" fill="#19a7a0" stroke="#00223a" stroke-width="4" />
+    <rect x="-46" y="-46" width="92" height="92" rx="8" fill="url(#chip-grad)" stroke="#1f2937" stroke-width="3" filter="url(#soft-shadow)"/>
+
+    <!-- detalhe central com etiqueta -->
+    <rect x="-22" y="-18" width="44" height="36" rx="6" fill="#ffffff" opacity="0.9" />
+    <text x="0" y="-2" font-family="Segoe UI, Arial" font-size="12" fill="#0b1221" text-anchor="middle">CPU</text>
+    <g transform="translate(-14,8)">
+      <rect width="28" height="6" fill="#cbd5e1" rx="1" />
+      <rect y="10" width="28" height="6" fill="#94a3b8" rx="1" />
+    </g>
+  </g>
+</svg>

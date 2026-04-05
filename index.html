@@ -1,0 +1,189 @@
+
+<!doctype html>
+<html lang="pt-BR">
+	<head>
+		<meta charset="utf-8">
+		<meta name="viewport" content="width=device-width, initial-scale=1">
+		<title>Loja Gamer - Peças para PC</title>
+		<link rel="stylesheet" href="style.css">
+	</head>
+	<body>
+		<header>
+			<h1>Loja Gamer</h1>
+			<nav>
+				<ul>
+					<li><a href="#">Início</a></li>
+					<li><a href="#produtos">Produtos</a></li>
+					<!-- Sobre, Contato e Carrinho agora ficam em abas, não na navegação principal -->
+					<li class="nav-action"><button id="open-cart" aria-label="Abrir carrinho" title="Abrir carrinho">Carrinho (0)</button></li>
+					<li class="nav-action"><button id="theme-toggle" aria-label="Alternar tema" title="Alternar tema">🌙</button></li>
+				</ul>
+			</nav>
+		</header>
+
+		<main>
+			<section id="destaque">
+				<h2>Destaques</h2>
+				<p>Peças selecionadas para montar seu PC gamer com alta performance.</p>
+			</section>
+
+			<section id="produtos">
+				<h2>Produtos</h2>
+
+				<article class="produto" id="produto-cpu">
+					<img src="images/cpu-icon.svg" alt="Ícone processador" class="icon">
+					<h3>Processador RTX-9000X</h3>
+					<p>Processador de alto desempenho com 16 núcleos e suporte a overclock.</p>
+					<p>Marca: HyperCore</p>
+					<p>Preço: R$ 2.499,00</p>
+					<form action="#carrinho" method="post">
+						<input type="hidden" name="produto_id" value="cpu-rtx9000x">
+						<label>Quantidade: <input type="number" name="quantidade" value="1" min="1"></label>
+						<button type="submit">Adicionar ao carrinho</button>
+					</form>
+				</article>
+
+				<article class="produto" id="produto-gpu">
+					<img src="images/gpu-icon.svg" alt="Ícone placa de vídeo" class="icon">
+					<h3>Placa de Vídeo GFX Titan Z</h3>
+					<p>Placa de vídeo com 12GB GDDR6X e resfriamento avançado.</p>
+					<p>Marca: VegaTech</p>
+					<p>Preço: R$ 4.199,00</p>
+					<form action="#carrinho" method="post">
+						<input type="hidden" name="produto_id" value="gpu-gfxtitanz">
+						<label>Quantidade: <input type="number" name="quantidade" value="1" min="1"></label>
+						<button type="submit">Adicionar ao carrinho</button>
+					</form>
+				</article>
+
+				<article class="produto" id="produto-ram">
+					<img src="images/ram-icon.svg" alt="Ícone memória RAM" class="icon">
+					<h3>Memória RAM 32GB (2x16) DDR5</h3>
+					<p>Kit com baixa latência e alta frequência para jogos e streaming.</p>
+					<p>Marca: PulseMemory</p>
+					<p>Preço: R$ 899,00</p>
+					<form action="#carrinho" method="post">
+						<input type="hidden" name="produto_id" value="ram-32gb-ddr5">
+						<label>Quantidade: <input type="number" name="quantidade" value="1" min="1"></label>
+						<button type="submit">Adicionar ao carrinho</button>
+					</form>
+				</article>
+
+				<article class="produto" id="produto-ssd">
+					<img src="images/ssd-icon.svg" alt="Ícone SSD" class="icon">
+					<h3>SSD NVMe 2TB</h3>
+					<p>Armazenamento rápido para reduzir tempos de carregamento.</p>
+					<p>Marca: FlashDrive</p>
+					<p>Preço: R$ 749,00</p>
+					<form action="#carrinho" method="post">
+						<input type="hidden" name="produto_id" value="ssd-nvme-2tb">
+						<label>Quantidade: <input type="number" name="quantidade" value="1" min="1"></label>
+						<button type="submit">Adicionar ao carrinho</button>
+					</form>
+				</article>
+
+			</section>
+
+				<!-- Abas: Sobre / Contato / Carrinho -->
+				<section id="info-tabs">
+					<div class="tabs">
+						<div class="tab-buttons" role="tablist" aria-label="Informações">
+							<button role="tab" aria-selected="true" aria-controls="tab-sobre" id="btn-sobre">Sobre</button>
+							<button role="tab" aria-selected="false" aria-controls="tab-contato" id="btn-contato">Contato</button>
+						</div>
+
+						<div class="tab-panels">
+							<div id="tab-sobre" role="tabpanel" aria-labelledby="btn-sobre">
+								<h2>Sobre a Loja</h2>
+								<p>Somos especialistas em componentes para jogos, com garantia e suporte técnico especializado.</p>
+							</div>
+
+							<div id="tab-contato" role="tabpanel" aria-labelledby="btn-contato" hidden>
+								<h2>Contato</h2>
+								<p>Para dúvidas e suporte, envie um e-mail para: suporte@lojagamer.exemplo</p>
+								<form id="contato-form" action="#" method="post">
+									<label>Nome: <input type="text" name="nome"></label>
+									<label>E-mail: <input type="email" name="email"></label>
+									<label>Mensagem:</label>
+									<textarea name="mensagem"></textarea>
+									<button type="submit">Enviar</button>
+								</form>
+							</div>
+						</div>
+					</div>
+				</section>
+
+		</main>
+
+		<footer>
+			<p>© 2026 Loja Gamer — Todos os direitos reservados.</p>
+			<p>Política de troca e devolução disponível mediante contato.</p>
+		</footer>
+
+	<!-- Cart drawer -->
+	<div id="cart-overlay" class="hidden" tabindex="-1"></div>
+	<aside id="cart-drawer" aria-hidden="true">
+		<div class="drawer-header">
+			<h3>Carrinho</h3>
+			<button id="close-cart" aria-label="Fechar carrinho">✕</button>
+		</div>
+		<div class="drawer-body">
+			<p>Itens adicionados aparecerão aqui. (Implementação do carrinho é necessária no backend.)</p>
+		</div>
+		<div class="drawer-footer">
+			<button id="checkout" class="secondary">Finalizar Compra</button>
+		</div>
+	</aside>
+		<script>
+			(function(){
+				/* theme toggle */
+				const toggle = document.getElementById('theme-toggle');
+				const root = document.documentElement;
+				const stored = localStorage.getItem('theme') || (window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark');
+				root.setAttribute('data-theme', stored);
+				function updateIcon(t){ toggle.textContent = t === 'light' ? '🌙' : '☀️'; }
+				updateIcon(stored);
+				toggle.addEventListener('click', function(){
+					const cur = root.getAttribute('data-theme') === 'light' ? 'dark' : 'light';
+					root.setAttribute('data-theme', cur);
+					localStorage.setItem('theme', cur);
+					updateIcon(cur);
+				});
+
+				/* tabs behavior */
+				const tabs = document.querySelectorAll('.tab-buttons [role="tab"]');
+				tabs.forEach(btn => btn.addEventListener('click', () => {
+					const selected = document.querySelector('.tab-buttons [aria-selected="true"]');
+					if (selected) selected.setAttribute('aria-selected', 'false');
+					btn.setAttribute('aria-selected', 'true');
+					const panels = document.querySelectorAll('.tab-panels > [role="tabpanel"]');
+					panels.forEach(p => p.hidden = (p.id !== btn.getAttribute('aria-controls')));
+				}));
+
+				/* cart drawer behavior */
+				const openCartBtn = document.getElementById('open-cart');
+				const closeCartBtn = document.getElementById('close-cart');
+				const cartDrawer = document.getElementById('cart-drawer');
+				const cartOverlay = document.getElementById('cart-overlay');
+
+				function openCart(){
+					cartDrawer.setAttribute('aria-hidden','false');
+					cartOverlay.classList.add('visible');
+					cartDrawer.focus();
+				}
+				function closeCart(){
+					cartDrawer.setAttribute('aria-hidden','true');
+					cartOverlay.classList.remove('visible');
+					openCartBtn.focus();
+				}
+
+				openCartBtn.addEventListener('click', openCart);
+				closeCartBtn.addEventListener('click', closeCart);
+				cartOverlay.addEventListener('click', closeCart);
+				document.addEventListener('keydown', (e)=>{
+					if(e.key === 'Escape' && cartDrawer.getAttribute('aria-hidden') === 'false') closeCart();
+				});
+			})();
+		</script>
+	</body>
+</html>
